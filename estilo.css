@@ -1,0 +1,353 @@
+/* Estilo del taller: amarillo, negro y blanco, con Poppins.
+   Nunca texto amarillo sobre blanco: el amarillo va de fondo o sobre negro. */
+
+:root {
+  --amarillo: #FFD21F;
+  --negro: #151515;
+  --blanco: #FBFAF5;
+  --papel: #FFFFFF;
+  --gris: #55554F;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--negro);
+  background: var(--blanco);
+  line-height: 1.6;
+}
+
+a { color: var(--negro); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--amarillo); }
+b, strong { font-weight: 700; }
+
+.envoltorio { max-width: 880px; margin: 0 auto; padding: 40px 24px 56px; }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 36px; }
+
+.bloque-titulo { background: var(--negro); padding: 10px 28px 14px; transform: rotate(-1.5deg); }
+
+.bloque-titulo h1 {
+  margin: 0;
+  color: var(--amarillo);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.etiqueta {
+  margin: 0 0 0 28px;
+  background: var(--negro);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 6px 18px;
+  transform: rotate(-2deg);
+}
+
+/* ---------- Privacidad: fondo negro, como en la presentación ---------- */
+
+.privacidad {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 18px 22px;
+  margin-bottom: 36px;
+}
+
+.privacidad .candado { width: 40px; height: 40px; color: var(--amarillo); flex: none; }
+.privacidad-textos { flex: 1 1 340px; }
+.privacidad .aviso { margin: 0; font-weight: 900; font-size: 1.2rem; line-height: 1.3; }
+.privacidad .consejo { margin: 4px 0 0; color: var(--amarillo); font-size: 0.9rem; font-weight: 500; line-height: 1.45; }
+
+/* ---------- Botones ---------- */
+
+button { font: inherit; cursor: pointer; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, .copiar-texto:focus-visible {
+  outline: 3px solid var(--negro);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--amarillo);
+}
+
+.privacidad button:focus-visible, .aviso-negro button:focus-visible, .copiar-barra button:focus-visible {
+  outline-color: var(--amarillo);
+  box-shadow: none;
+}
+
+.boton-borde-claro {
+  background: transparent;
+  color: var(--blanco);
+  border: 2px solid var(--blanco);
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.boton-borde-claro:hover { background: var(--blanco); color: var(--negro); }
+
+.boton-principal {
+  background: var(--amarillo);
+  color: var(--negro);
+  border: 2px solid var(--negro);
+  padding: 12px 22px;
+  font-weight: 800;
+}
+.boton-principal:hover { background: var(--negro); color: var(--amarillo); }
+
+.boton-secundario {
+  background: transparent;
+  color: var(--negro);
+  border: 2px solid var(--negro);
+  padding: 12px 22px;
+  font-weight: 700;
+}
+.boton-secundario:hover { background: var(--negro); color: var(--blanco); }
+
+/* ---------- Los pasos, como la diapositiva de los seis pasos ---------- */
+
+.pasos { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 40px; }
+
+.pasos button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 4px 2px 6px;
+  color: var(--negro);
+}
+
+.pasos .caja {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.pasos .caja svg { width: 24px; height: 24px; }
+
+.pasos .nombre { font-size: 0.72rem; font-weight: 600; line-height: 1.25; text-align: center; opacity: 0.5; }
+.pasos button:hover .nombre { opacity: 1; }
+
+.pasos button.activo .caja { background: var(--amarillo); color: var(--negro); box-shadow: 0 0 0 4px var(--negro); }
+.pasos button.activo .nombre { opacity: 1; font-weight: 900; }
+
+/* ---------- Cabecera de cada paso ---------- */
+
+.paso-cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+
+.contador {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.paso h2 {
+  margin: 0;
+  background: var(--amarillo);
+  padding: 4px 18px 8px;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.paso h2:focus { outline: none; }
+
+.donde {
+  background: var(--negro);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  transform: rotate(-2deg);
+}
+
+.entradilla { font-size: 1.2rem; font-weight: 700; line-height: 1.45; margin: 20px 0 28px; }
+
+.paso h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; margin: 40px 0 14px; }
+
+/* ---------- Listas ---------- */
+
+ol.acciones { list-style: none; counter-reset: accion; padding: 0; margin: 0 0 8px; }
+ol.acciones > li { counter-increment: accion; position: relative; padding-left: 50px; margin-bottom: 22px; }
+ol.acciones > li::before {
+  content: counter(accion);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-weight: 900;
+}
+
+ul.lista { padding-left: 1.2em; }
+ul.lista > li { margin-bottom: 12px; }
+
+ul.lista-check { list-style: none; padding: 0; margin: 12px 0; }
+ul.lista-check > li { position: relative; padding-left: 32px; margin-bottom: 8px; }
+ul.lista-check > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--negro);
+  background: var(--papel);
+}
+
+/* ---------- Textos para copiar ---------- */
+
+.copiar { margin: 14px 0 6px; border: 2px solid var(--negro); background: var(--papel); }
+
+.copiar-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 6px 6px 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.boton-copiar { background: var(--amarillo); color: var(--negro); border: 0; padding: 6px 18px; font-weight: 800; font-size: 0.9rem; }
+.boton-copiar:hover, .boton-copiar.hecho { background: var(--blanco); }
+.boton-copiar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.copiar-texto {
+  margin: 0;
+  padding: 14px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-height: 300px;
+  overflow: auto;
+}
+.copiar-texto .relleno { background: var(--amarillo); padding: 0 3px; }
+.copiar-texto .hueco { font-weight: 700; border-bottom: 2px dashed var(--negro); }
+.copiar-texto .vacio { color: var(--gris); }
+
+.falta { margin: 0; font-size: 0.85rem; font-weight: 700; }
+.falta:not(:empty) { padding: 8px 16px 10px; border-top: 2px dashed var(--negro); }
+
+/* ---------- Formulario ---------- */
+
+.campo { margin-bottom: 22px; }
+.campo label { display: block; font-weight: 800; margin-bottom: 2px; }
+.ayuda { display: block; font-size: 0.85rem; color: var(--gris); margin-bottom: 8px; }
+
+input[type="text"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--negro);
+  background: var(--papel);
+  border: 2px solid var(--negro);
+  border-radius: 0;
+  padding: 10px 12px;
+}
+textarea { resize: vertical; min-height: 7em; }
+li > textarea, li > input[type="text"] { display: block; margin-top: 10px; }
+::placeholder { color: var(--gris); opacity: 1; }
+
+.opciones { display: grid; gap: 10px; margin: 6px 0 18px; }
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--negro);
+  background: var(--papel);
+  cursor: pointer;
+  line-height: 1.45;
+}
+.opcion:has(input:checked) { background: var(--amarillo); }
+.opcion input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--negro); flex: none; }
+
+.subopciones { margin: 0 0 18px; padding: 10px 16px; border-left: 6px solid var(--amarillo); }
+.subopciones p { margin: 0 0 6px; }
+.check { display: flex; align-items: center; gap: 10px; margin: 6px 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--negro); flex: none; }
+
+/* ---------- Avisos ---------- */
+
+.nota { border-left: 6px solid var(--amarillo); padding: 4px 0 4px 14px; margin: 18px 0; }
+
+.aviso-amarillo { background: var(--amarillo); padding: 14px 20px; margin: 28px 0; }
+.aviso-amarillo p { margin: 0; }
+
+.aviso-negro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 16px 20px;
+  margin: 28px 0;
+}
+.aviso-negro p { margin: 0; flex: 1 1 320px; }
+.aviso-negro b { color: var(--amarillo); }
+
+.fila-boton { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.fila-boton .ayuda { margin: 0; }
+
+/* ---------- Pie ---------- */
+
+.pie-pasos { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--negro); }
+.pie-pasos .boton-principal { margin-left: auto; }
+
+.creditos { margin-top: 40px; font-size: 0.8rem; color: var(--gris); }
+
+/* ---------- Pantallas pequeñas ---------- */
+
+@media (max-width: 680px) {
+  .pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
+}
+
+@media (max-width: 520px) {
+  html { font-size: 16px; }
+  .envoltorio { padding: 28px 16px 40px; }
+  ol.acciones > li { padding-left: 44px; }
+  .etiqueta { margin-left: 12px; }
+  .pie-pasos button { padding: 10px 14px; }
+}
+
+/* ---------- Al imprimir: todos los pasos seguidos ---------- */
+
+@media print {
+  .privacidad, .pasos, .pie-pasos, .boton-copiar, button { display: none !important; }
+  .paso[hidden] { display: block !important; }
+  .paso { break-before: page; }
+  .copiar-texto { max-height: none; overflow: visible; }
+}
