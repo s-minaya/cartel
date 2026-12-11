@@ -1,366 +1,260 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu cartel con IA, paso a paso</title>
-<meta name="description" content="Guía paso a paso para hacer el cartel de tu negocio con Claude y con Gemini o ChatGPT, en su versión gratuita.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="estilo.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deja tus IA preparadas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="envoltorio">
 
-<header class="cabecera">
-  <div class="bloque-titulo"><h1>Tu cartel con IA, paso a paso</h1></div>
-  <p class="etiqueta">Taller de IA · Punto Vuela Cúllar Vega</p>
+<header class="partes" aria-label="Dónde estás">
+  <div class="partes-dentro">
+    <!-- Las partes ya vistas se pueden pulsar para volver a ellas (app.js). -->
+    <ol>
+      <li data-parte="negocio"><button type="button" data-ir-parte="negocio">Tu negocio</button></li>
+      <li data-parte="ventanas"><button type="button" data-ir-parte="ventanas">Las ventanas</button></li>
+      <li data-parte="claude"><button type="button" data-ir-parte="claude">Claude</button></li>
+      <li data-parte="chatgpt"><button type="button" data-ir-parte="chatgpt">ChatGPT</button></li>
+      <li data-parte="gemini"><button type="button" data-ir-parte="gemini">Gemini</button></li>
+      <li data-parte="dia"><button type="button" data-ir-parte="dia">El día a día</button></li>
+      <li data-parte="cambiar"><button type="button" data-ir-parte="cambiar">Cambiar instrucciones</button></li>
+    </ol>
+    <button class="borrar-abrir" type="button" data-borrar-abrir>Borrar y empezar de nuevo</button>
+  </div>
 </header>
 
-<aside class="privacidad" aria-label="Privacidad">
-  <svg class="candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-  <div class="privacidad-textos">
-    <p class="aviso">Tu negocio, sí. Tus clientes, no.</p>
-    <p class="consejo">Esta página no manda nada a ningún sitio. Lo que escribes se guarda solo en este navegador, para que no lo pierdas.</p>
-  </div>
-  <button type="button" class="boton-borde-claro" data-borrar>Borrar mis respuestas</button>
-</aside>
-
-<nav class="pasos" aria-label="Pasos">
-  <button type="button" data-ir="0"><span class="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h1.5M4 12h1.5M4 18h1.5M9 6h11M9 12h11M9 18h11"/></svg></span><span class="nombre">Antes de empezar</span></button>
-  <button type="button" data-ir="1"><span class="caja">1</span><span class="nombre">Definir el cartel</span></button>
-  <button type="button" data-ir="2"><span class="caja">2</span><span class="nombre">Investigar</span></button>
-  <button type="button" data-ir="3"><span class="caja">3</span><span class="nombre">Elegir el estilo</span></button>
-  <button type="button" data-ir="4"><span class="caja">4</span><span class="nombre">Escribir el encargo</span></button>
-  <button type="button" data-ir="5"><span class="caja">5</span><span class="nombre">Generar el cartel</span></button>
-  <button type="button" data-ir="6"><span class="caja">6</span><span class="nombre">Revisar y mejorar</span></button>
-  <button type="button" data-ir="7"><span class="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4.5L17 13H5"/></svg></span><span class="nombre">Al acabar</span></button>
-</nav>
+<dialog id="borrar" aria-labelledby="borrar-titulo">
+  <h2 id="borrar-titulo">¿Borrar tus respuestas?</h2>
+  <p>Se borrarán para siempre de esta web y empezarás de cero.</p>
+  <p>Lo que ya pegaste en Claude, ChatGPT y Gemini no se borra.</p>
+  <div class="botones"><button class="atras" type="button" data-borrar-no>No, volver</button><button class="borrar-si" type="button" data-borrar-si>Sí, borrar</button></div>
+</dialog>
 
 <main>
 
-<!-- ============ ANTES DE EMPEZAR ============ -->
-<section class="paso" id="antes" aria-labelledby="t-antes">
-  <div class="paso-cabecera">
-    <p class="contador">Una sola vez</p>
-    <h2 id="t-antes" tabindex="-1">Antes de empezar</h2>
-    <span class="donde">Claude y Gemini</span>
-  </div>
-  <p class="entradilla">Dos cuentas y un proyecto de Claude. Se hace una sola vez y te sirve para todos tus carteles.</p>
+  <!-- ============ INICIO ============ -->
+  <section class="pantalla" id="inicio">
+    <h1>Deja tus IA preparadas para reseñas, anuncios y carteles</h1>
+    <p>Contestas unas preguntas sobre lo tuyo y esta web te prepara unos textos. Después los pegas en Claude, ChatGPT y Gemini, un paso cada vez. Al acabar, para cada reseña, anuncio o cartel solo tendrás que entrar y decir lo que necesitas con tus palabras.</p>
+    <p class="subtitulo">Necesitas:</p>
+    <ul>
+      <li>El ordenador.</li>
+      <li>Tus cuentas de Claude, ChatGPT y Gemini. La de Gemini, con Gmail.</li>
+    </ul>
+    <p class="recuadro">Hazlo con calma: la web se guarda sola. Si la cierras, al volver sigues donde lo dejaste.</p>
+    <p class="recuadro">Lo que escribas aquí se queda en tu ordenador: esta web no lo envía a ningún sitio.</p>
+    <p class="recuadro">¿Estás en una tablet? Se puede, pero lo que verás no será igual que las fotos de esta web. Si puedes, mejor en el ordenador.</p>
+    <div class="botones"><button class="siguiente" type="button">Empezar</button></div>
+  </section>
 
-  <h3>Lo que necesitas</h3>
-  <ul class="lista">
-    <li><strong>Una cuenta personal de Google</strong>, la de Gmail, y ser mayor de 18 años. La cuenta de tu empresa no sirve: todavía no tiene habilidades en Gemini.</li>
-    <li><strong>Que Gemini te deje crear habilidades.</strong> Entra en <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>, pulsa <b>Personalizar</b> en el menú de la izquierda y mira si arriba aparece <b>Habilidades</b>.</li>
-    <li><strong>Una cuenta de Claude</strong>, en <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>.</li>
-    <li><strong>Si prefieres ChatGPT a Gemini,</strong> tu cuenta de ChatGPT, en <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>. Lo eliges en el paso 5.</li>
-    <li><strong>Tu logo, guardado en este ordenador.</strong> Mejor en PNG sin fondo. Si quieres, también fotos de tu local o de tu rótulo.</li>
-  </ul>
+  <!-- ============ TU NEGOCIO ============ -->
+  <section class="pantalla" id="negocio" data-parte="negocio">
+    <h1>Primero, lo tuyo</h1>
+    <p>La IA no sabe nada de ti ni de lo que haces. Lo que no le dices, lo rellena con lo más probable, que es lo que le sale a todo el mundo. Es el contexto, una de las cinco instrucciones del primer día. Lo contestas una vez, aquí, y ya irá en todo lo que te haga.</p>
+    <p>Son 12 preguntas cortas, con un ejemplo cada una.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Empezar</button></div>
+  </section>
 
-  <h3>Tu proyecto en Claude</h3>
-  <ol class="acciones">
-    <li>En <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, pulsa <b>Proyectos</b> en el menú de la izquierda y después <b>Nuevo proyecto</b>.</li>
-    <li>Donde pone <b>¿En qué está trabajando?</b>, escribe <b>Crear carteles</b> y pulsa <b>Crear proyecto</b>.</li>
-    <li>A la derecha, en <b>Instrucciones</b>, pulsa <b>+</b>. Pega este texto y pulsa <b>Guardar instrucciones</b>.
-      <div class="copiar" data-texto="instrucciones" data-titulo="Instrucciones del proyecto"></div>
-    </li>
-    <li>Debajo, en <b>Contexto</b>, pulsa <b>+</b> y elige <b>Añadir contenido de texto</b>. Ponle de título <b>Reglas generales</b>, pega este texto y guárdalo.
-      <div class="copiar" data-texto="reglas" data-titulo="Reglas generales"></div>
-      <p class="nota">Estas reglas salen de una investigación sobre lo que delata a la IA en un cartel. Valen para todos los carteles.</p>
-    </li>
-  </ol>
+  <!-- Las 12 preguntas las pone app.js aquí, una pantalla cada una. -->
+  <div id="preguntas"></div>
 
-  <div class="aviso-negro"><p><b>Cada vez que abras un chat en el proyecto,</b> mira junto al botón de enviar. Tiene que poner Sonnet 5.5 y Medio. Si no, púlsalo y cámbialo.</p></div>
-</section>
+  <section class="pantalla" id="resumen" data-parte="negocio">
+    <h1>¿Está todo bien?</h1>
+    <p>Lo que has escrito irá tal cual en los textos. Repasa sobre todo los datos: la IA los copiará letra a letra.</p>
+    <dl class="resumen"></dl>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Está bien, seguir</button></div>
+  </section>
 
-<!-- ============ PASO 1 ============ -->
-<section class="paso" id="paso-1" aria-labelledby="t-1" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 1 de 6</p>
-    <h2 id="t-1" tabindex="-1">Definir el cartel</h2>
-    <span class="donde">En esta página</span>
-  </div>
-  <p class="entradilla">Antes de abrir la IA, cinco preguntas. Las respuestas las sabes tú, no la IA.</p>
-  <p class="nota">¿No tienes negocio? Haz un anuncio de lo que sabes hacer o de tu idea de negocio. Si no, un cartel para tu asociación, tu club o una fiesta del pueblo.</p>
+  <!-- ============ LAS VENTANAS ============ -->
+  <section class="pantalla" id="ventanas" data-parte="ventanas">
+    <h1>La web a la izquierda, la IA a la derecha</h1>
+    <p>Así no tienes que ir y venir: aquí lees el paso que toca y al lado lo haces. Se coloca una vez y vale para Claude, ChatGPT y Gemini.</p>
+    <div class="dibujo-pantalla" aria-hidden="true">
+      <div class="mitad mitad-web">Esta web</div>
+      <div class="mitad mitad-ia">Claude</div>
+    </div>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <div class="campo">
-    <label for="c-negocio">El nombre de tu negocio</label>
-    <span class="ayuda">Tal como sale en tu rótulo o en tus redes. Si es un anuncio tuyo, tu nombre.</span>
-    <input type="text" id="c-negocio" data-campo="negocio" autocomplete="off">
-  </div>
-  <div class="campo">
-    <label for="c-que-es">¿Qué es tu negocio?</label>
-    <span class="ayuda">En pocas palabras. Por ejemplo: una panadería de barrio en Cúllar Vega.</span>
-    <input type="text" id="c-que-es" data-campo="que_es" autocomplete="off">
-  </div>
+  <section class="pantalla" id="ventanas-1" data-parte="ventanas" data-paso>
+    <p class="accion">Pulsa «Abrir Claude». Se abre en una ventana nueva, en la mitad derecha de la pantalla.</p>
+    <p><button class="abrir" type="button" data-abrir="claude">Abrir Claude</button></p>
+    <details class="ayuda">
+      <summary>¿Ves otra cosa?</summary>
+      <p>¿Te pide entrar? Entra con tu cuenta de Claude, ahí mismo, y sigue.</p>
+    </details>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <h3>Las cinco preguntas</h3>
-  <div class="campo">
-    <label for="c-para-que">1. ¿Para qué es el cartel?</label>
-    <span class="ayuda">Por ejemplo: anunciar los roscos de Navidad.</span>
-    <input type="text" id="c-para-que" data-campo="para_que" autocomplete="off">
-  </div>
-  <div class="campo">
-    <label for="c-para-quien">2. ¿Para quién es?</label>
-    <span class="ayuda">Por ejemplo: las familias del pueblo.</span>
-    <input type="text" id="c-para-quien" data-campo="para_quien" autocomplete="off">
-  </div>
-  <div class="campo">
-    <label for="c-recordar">3. Si lo ven dos segundos, ¿qué tienen que recordar?</label>
-    <span class="ayuda">Una sola idea. Por ejemplo: que los roscos se encargan.</span>
-    <input type="text" id="c-recordar" data-campo="recordar" autocomplete="off">
-  </div>
-  <div class="campo">
-    <label for="c-salir">4. ¿Qué tiene que salir sí o sí?</label>
-    <span class="ayuda">Escribe los textos exactos, como quieres que salgan: fechas, horario, precio, teléfono, dirección…</span>
-    <textarea id="c-salir" data-campo="salir" rows="4"></textarea>
-  </div>
-  <div class="campo">
-    <label for="c-donde">5. ¿Dónde se va a ver?</label>
-    <span class="ayuda">Por ejemplo: en Instagram y en el escaparate, impreso en A4.</span>
-    <input type="text" id="c-donde" data-campo="donde" autocomplete="off">
-  </div>
+  <section class="pantalla" id="ventanas-2" data-parte="ventanas" data-paso>
+    <p class="accion">Ahora, esta web a la izquierda. Coge esta ventana por la barra de arriba del todo, arrástrala hasta el borde izquierdo de la pantalla y suéltala cuando veas un recuadro transparente.</p>
+    <p>Al soltarla, en la mitad derecha pueden salir en pequeño todas las ventanas que tienes abiertas. Pulsa la de Claude: así se queda a la derecha, al lado de la web. Si no sale nada, es que Claude ya está en su sitio.</p>
+    <div class="dibujo-pantalla dibujo-arrastrar" aria-hidden="true">
+      <div class="mitad mitad-hueco"></div>
+      <div class="ventana-arrastrada">Esta web <span class="flecha">←</span></div>
+      <div class="mitad mitad-ia">Claude</div>
+    </div>
+    <h2>Tu pantalla debería verse así</h2>
+    <img class="captura" src="img/ventanas-listo.png" alt="La pantalla partida: a la izquierda, esta web; a la derecha, Claude.">
+    <details class="ayuda">
+      <summary>¿Ves otra cosa?</summary>
+      <p>¿No se coloca? Lleva el ratón hasta el borde izquierdo del todo antes de soltar.</p>
+    </details>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <p class="nota">Solo lo que pondrías en un cartel. Nada de datos de clientes.</p>
-  <p>Con tus respuestas, esta página escribe el mensaje del paso 3.</p>
-</section>
+  <!-- ============ CLAUDE ============ -->
+  <section class="pantalla" id="claude" data-parte="claude">
+    <h1>Claude, para Reseñas y Anuncios</h1>
+    <p>En Claude vas a crear dos proyectos: Reseñas y Anuncios. Un proyecto es una carpeta para cada trabajo, como viste el primer día. Lo que pegues en sus instrucciones, Claude lo lee en cada chat de esa carpeta, así que no tendrás que volver a explicárselo.</p>
+    <p>¿Por qué Claude para esto? Como te conté el primer día, no hay una IA mejor que otra: cada una brilla en unas tareas. Claude redacta muy bien, así que, cuando se trata de escribir, es la que te recomiendo.</p>
+    <p>Claude no hace imágenes: los carteles irán en ChatGPT y en Gemini.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Empezar</button></div>
+  </section>
 
-<!-- ============ PASO 2 ============ -->
-<section class="paso" id="paso-2" aria-labelledby="t-2" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 2 de 6</p>
-    <h2 id="t-2" tabindex="-1">Investigar: las reglas de tu negocio</h2>
-    <span class="donde">En Claude</span>
-  </div>
-  <p class="entradilla">Lo que delata a la IA ya está en las reglas generales. Faltan las de tu negocio: sus colores, su letra y su logo.</p>
+  <!-- Los pasos de Claude los pone app.js aquí (PASOS.claude). -->
+  <div data-pasos="claude"></div>
 
-  <h3 id="t-identidad">¿Qué tienes de la imagen de tu negocio?</h3>
-  <div class="opciones" role="radiogroup" aria-labelledby="t-identidad">
-    <label class="opcion"><input type="radio" name="identidad" value="guia" data-campo="identidad"><span><b>Una guía de marca</b><br>Un documento con el logo, los colores y la letra.</span></label>
-    <label class="opcion"><input type="radio" name="identidad" value="algo" data-campo="identidad"><span><b>Algo</b><br>El logo, fotos del local o del rótulo, carteles que ya has hecho…</span></label>
-    <label class="opcion"><input type="radio" name="identidad" value="nada" data-campo="identidad"><span><b>Nada todavía</b><br>Claude te propondrá colores y letra, y eliges tú.</span></label>
-  </div>
+  <section class="pantalla" id="claude-listo" data-parte="claude">
+    <h1>Claude, listo</h1>
+    <p>Ya tienes en Claude tus proyectos Reseñas y Anuncios, fijados en el menú de la izquierda. Ahora, ChatGPT.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <div class="subopciones" data-si="identidad=algo">
-    <p class="pregunta-sub"><b>¿Qué tienes?</b></p>
-    <label class="check"><input type="checkbox" data-campo="adj_logo"> Mi logo</label>
-    <label class="check"><input type="checkbox" data-campo="adj_fotos"> Fotos del local o del rótulo</label>
-    <label class="check"><input type="checkbox" data-campo="adj_carteles"> Carteles que ya he hecho</label>
-  </div>
+  <section class="pantalla" id="chatgpt" data-parte="chatgpt">
+    <h1>ChatGPT, para Reseñas, Anuncios y Carteles</h1>
+    <p>En ChatGPT vas a crear tres proyectos: Reseñas, Anuncios y Carteles. Es lo mismo que en Claude: una carpeta para cada trabajo, con sus instrucciones.</p>
+    <p>¿Y por qué Reseñas y Anuncios también aquí? Así, si un día se te acaban los usos gratis de Claude, sigues en ChatGPT con todo preparado.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Empezar</button></div>
+  </section>
 
-  <p class="nota" data-si="!identidad">Marca una opción para ver qué hacer en Claude.</p>
+  <!-- Los pasos de ChatGPT los pone app.js aquí (PASOS.chatgpt). -->
+  <div data-pasos="chatgpt"></div>
 
-  <div data-si="identidad">
-    <h3>En Claude</h3>
-    <ol class="acciones">
-      <li>Entra en tu proyecto <b>Crear carteles</b>. Comprueba que junto al botón de enviar pone <b>Sonnet 5.5</b> y <b>Medio</b>.</li>
-      <li data-si="identidad=guia|algo">Con el <b>+</b> del cuadro de texto, adjunta <span data-adjuntar></span>.</li>
-      <li>Pega este mensaje y envíalo. Se abre un chat nuevo dentro del proyecto.
-        <div class="copiar" data-texto="c1" data-titulo="Para Claude"></div>
-      </li>
-      <li>Contesta sus preguntas. Tú decides; la IA propone.</li>
-      <li>Cuando tengas las reglas, copia <b>la última versión</b>, no una anterior. Claude las da completas cada vez.</li>
-      <li>Guárdalas en el proyecto: en <b>Contexto</b>, pulsa <b>+</b> y elige <b>Añadir contenido de texto</b>. Ponle de título el nombre de tu negocio.</li>
-      <li>Claude también te da <b>tu habilidad de Gemini</b>: un nombre, una descripción y unas instrucciones. La usarás en el paso 5, y sus instrucciones también te sirven para ChatGPT. Si quieres, pégala aquí para tenerla a mano:
-        <textarea data-campo="habilidad" rows="6" aria-label="Tu habilidad de Gemini"></textarea>
-      </li>
+  <section class="pantalla" id="chatgpt-listo" data-parte="chatgpt">
+    <h1>ChatGPT, listo</h1>
+    <p>Ya tienes en ChatGPT tus proyectos Reseñas, Anuncios y Carteles, en el menú de la izquierda, en «Proyectos». Ahora, Gemini.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
+
+  <section class="pantalla" id="gemini" data-parte="gemini">
+    <h1>Gemini, para Reseñas, Anuncios y Carteles</h1>
+    <p>En Gemini vas a crear tres habilidades: Reseñas, Anuncios y Carteles. Una habilidad hace lo mismo que un proyecto: un nombre y unas instrucciones que Gemini usa cada vez que se lo pides. Aquí no hay que buscar en menús: le pegas un mensaje en el chat y Gemini crea la habilidad solo.</p>
+    <p>Para los carteles, te recomiendo Gemini: salen mejores y te deja hacer más imágenes gratis.</p>
+    <p>El primer día te recomendé la app de Gemini. Para esto, mejor en el navegador, como Claude y ChatGPT: así esta web te lo abre con un botón, al lado.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Empezar</button></div>
+  </section>
+
+  <!-- Los pasos de Gemini los pone app.js aquí (PASOS.gemini). -->
+  <div data-pasos="gemini"></div>
+
+  <section class="pantalla" id="gemini-listo" data-parte="gemini">
+    <h1>Gemini, listo</h1>
+    <p>Ya tienes en Gemini tus habilidades Reseñas, Anuncios y Carteles. Ahora, cómo usarlas en el día a día.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
+
+  <!-- ============ EL DÍA A DÍA ============ -->
+  <!-- Lo marcado con «va-en-chuleta» se copia en la chuleta para imprimir (app.js), con el título de
+       data-chuleta de su pantalla. Así la chuleta dice siempre lo mismo que la web. -->
+  <section class="pantalla" id="dia" data-parte="dia" data-chuleta="">
+    <h1>Ya está todo preparado</h1>
+    <p class="va-en-chuleta">Para cada reseña, anuncio o cartel:</p>
+    <ol class="pasos-dia va-en-chuleta">
+      <li>Entra en el proyecto (o la habilidad).</li>
+      <li>Dile lo que necesitas, o pega la reseña.</li>
+      <li>Contesta sus preguntas.</li>
+      <li>Comprueba lo que te dice antes de publicar.</li>
     </ol>
-    <p class="nota" data-si="identidad=nada">Si todavía no tienes imagen, este primer cartel te la deja hecha: las reglas que salgan te sirven para los siguientes.</p>
-  </div>
+    <p class="recuadro va-en-chuleta"><strong>Sofi consejo:</strong> un chat nuevo para cada cosa. No se lía y gastas menos usos gratis.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <div class="aviso-amarillo"><p><b>El logo.</b> Si no se lo das, se lo inventa. Si se lo das, mejor en PNG sin fondo. Y comprueba que en el cartel sale idéntico.</p></div>
-</section>
+  <section class="pantalla" id="dia-que" data-parte="dia" data-chuleta="Qué usar">
+    <h1>Qué usar</h1>
+    <table class="que-usar va-en-chuleta">
+      <thead><tr><th></th><th>Mejor en</th><th>Si se acaban los usos</th></tr></thead>
+      <tbody>
+        <tr><th>Reseñas y Anuncios</th><td>Claude</td><td>ChatGPT o Gemini</td></tr>
+        <tr><th>Carteles</th><td>Gemini</td><td>ChatGPT</td></tr>
+      </tbody>
+    </table>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-<!-- ============ PASO 3 ============ -->
-<section class="paso" id="paso-3" aria-labelledby="t-3" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 3 de 6</p>
-    <h2 id="t-3" tabindex="-1">Elegir el estilo</h2>
-    <span class="donde">En Claude</span>
-  </div>
-  <p class="entradilla">Si no eliges tú cómo se va a ver, lo elige la IA. Pídele tres y elige.</p>
+  <section class="pantalla" id="dia-claude" data-parte="dia" data-chuleta="Claude">
+    <h1>En Claude</h1>
+    <p class="accion va-en-chuleta">Pulsa el proyecto en «Fijados» y escribe.</p>
+    <div data-figura="claude-8-listo" data-marca="209,408,400,34" data-app="Claude"></div>
+    <p class="va-en-chuleta">¿Te salen casillas? Marca las que quieras y pulsa la flecha.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <ol class="acciones">
-    <li>En tu proyecto, abre otro chat nuevo: un chat para cada cartel. Comprueba que pone <b>Sonnet 5.5</b> y <b>Medio</b>.</li>
-    <li>Pega este mensaje, que ya lleva tus cinco respuestas, y envíalo.
-      <div class="copiar" data-texto="c2-cartel" data-titulo="Para Claude"></div>
-    </li>
-    <li>Si le falta algo, te lo preguntará. Después te propone tres estilos, cada uno con su riesgo.</li>
-    <li>Elige el que mejor funcione donde se va a ver, no solo el que más te guste. ¿Cuál eliges?
-      <input type="text" data-campo="eleccion" aria-label="El estilo que eliges" placeholder="Por ejemplo: segunda" autocomplete="off">
-    </li>
-  </ol>
-</section>
+  <section class="pantalla" id="dia-chatgpt" data-parte="dia" data-chuleta="ChatGPT">
+    <h1>En ChatGPT</h1>
+    <p class="accion va-en-chuleta">Pulsa el proyecto en «Proyectos» y escribe.</p>
+    <div data-figura="chatgpt-5-proyecto" data-marca="166,502,318,38" data-app="ChatGPT"></div>
+    <p class="va-en-chuleta">Mira que arriba pone el nombre del proyecto.</p>
+    <p class="va-en-chuleta" data-solo-logo>Carteles: adjunta tu logo.</p>
+    <p class="va-en-chuleta">Carteles: si en la lista falta algo, díselo ahí.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-<!-- ============ PASO 4 ============ -->
-<section class="paso" id="paso-4" aria-labelledby="t-4" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 4 de 6</p>
-    <h2 id="t-4" tabindex="-1">Escribir el encargo</h2>
-    <span class="donde">En Claude</span>
-  </div>
-  <p class="entradilla">El encargo te lo escribe Claude, con las cinco instrucciones: rol, contexto, tarea exacta, restricciones y formato de salida.</p>
+  <section class="pantalla" id="dia-gemini" data-parte="dia" data-chuleta="Gemini">
+    <h1>En Gemini</h1>
+    <p class="accion va-en-chuleta">Pulsa el lápiz, escribe @ y elige la habilidad.</p>
+    <div data-figura="gemini-4-arroba" data-marca="480,584,628,38" data-app="Gemini"></div>
+    <p class="va-en-chuleta">Si se te olvida la @, muchas veces la usa sola. Pero con la @ vas sobre seguro.</p>
+    <p class="va-en-chuleta" data-solo-logo>Carteles: adjunta tu logo.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <ol class="acciones">
-    <li>En el mismo chat, pega esto:
-      <div class="copiar" data-texto="c2-eleccion" data-titulo="Para Claude"></div>
-    </li>
-    <li>Si te pregunta algo, contéstale.</li>
-    <li>Comprueba el encargo:
-      <ul class="lista-check">
-        <li>Empieza con el rol entero: «Eres director de arte y diseñador gráfico.»</li>
-        <li>Tus textos salen completos y sin faltas.</li>
-        <li>Si quieres que hagan algo, como apuntarse, llamar o comprar, dice cómo.</li>
-        <li>Si no tienes logo, dice que no se invente uno.</li>
-      </ul>
-      Si algo falla, díselo para que lo corrija.
-    </li>
-    <li>Copia el encargo entero. Si quieres, pégalo aquí para tenerlo a mano:
-      <textarea data-campo="encargo" rows="6" aria-label="Tu encargo"></textarea>
-    </li>
-  </ol>
-</section>
+  <section class="pantalla" id="dia-privado" data-parte="dia" data-chuleta="Datos privados">
+    <h1>Datos privados</h1>
+    <p class="accion va-en-chuleta">No pegues datos privados de tus clientes. El nombre de una reseña, sí: ya es público.</p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-<!-- ============ PASO 5 ============ -->
-<section class="paso" id="paso-5" aria-labelledby="t-5" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 5 de 6</p>
-    <h2 id="t-5" tabindex="-1">Generar el cartel</h2>
-    <span class="donde" data-si="generador=gemini">En Gemini</span>
-    <span class="donde" data-si="generador=chatgpt">En ChatGPT</span>
-  </div>
-  <p class="entradilla">Ahora, la imagen. Primero guardas las reglas de tu negocio donde vas a hacer el cartel. Se hace una sola vez.</p>
+  <section class="pantalla" id="chuleta" data-parte="dia">
+    <h1>Tu chuleta</h1>
+    <p>Todo lo de antes en una hoja, para tenerla al lado del ordenador.</p>
+    <p><button class="abrir" type="button" data-imprimir>Imprimir la chuleta</button></p>
+    <div class="botones"><button class="atras" type="button">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-  <h3 id="t-generador">¿Con cuál vas a hacer el cartel?</h3>
-  <div class="opciones" role="radiogroup" aria-labelledby="t-generador">
-    <label class="opcion"><input type="radio" name="generador" value="gemini" data-campo="generador"><span><b>Gemini</b><br>Con una habilidad para tu negocio.</span></label>
-    <label class="opcion"><input type="radio" name="generador" value="chatgpt" data-campo="generador"><span><b>ChatGPT</b><br>Si lo prefieres a Gemini. Con un proyecto para tu negocio.</span></label>
-  </div>
+  <section class="pantalla" id="fin" data-parte="dia">
+    <h1>Ya lo tienes</h1>
+    <p>Vuelve aquí cuando quieras cambiar algo.</p>
+    <p><button class="abrir" type="button" data-ir="cambiar">Cambiar las instrucciones</button></p>
+    <div class="botones"><button class="atras" type="button">Atrás</button></div>
+  </section>
 
-  <div data-si="generador=gemini">
-    <h3>Tu habilidad</h3>
-    <ol class="acciones">
-      <li>En <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>, pulsa <b>Personalizar</b> en el menú de la izquierda y, arriba, <b>Habilidades</b>.</li>
-      <li>Pulsa <b>Crear</b> y elige <b>Crear manualmente</b>.</li>
-      <li>Rellena <b>Nombre</b>, <b>Descripción</b> e <b>Instrucciones</b> con lo que te dio Claude en el paso 2. No añadas archivos: el logo va con cada encargo.
-        <div class="copiar" data-texto="habilidad" data-titulo="Tu habilidad, tal como la guardaste" data-si="lleno=habilidad"></div>
-      </li>
-      <li>Pulsa <b>Crear</b>.</li>
-    </ol>
+  <!-- ============ CAMBIAR LAS INSTRUCCIONES ============ -->
+  <!-- Se llega desde la barra de arriba o desde «Ya lo tienes». Se marcan las herramientas y salen
+       seguidos los pasos de las marcadas; al acabar, se vuelve aquí (app.js). -->
+  <section class="pantalla" id="cambiar" data-parte="cambiar">
+    <h1>Cambiar las instrucciones</h1>
+    <p>Si cambias un dato, como el teléfono, cámbialo en todas.</p>
+    <p class="subtitulo" id="titulo-cambiar-en">¿Dónde lo quieres cambiar?</p>
+    <div class="opciones" role="group" aria-labelledby="titulo-cambiar-en">
+      <label class="opcion"><input type="checkbox" name="cambiar-en" value="claude"><span>Claude</span></label>
+      <label class="opcion"><input type="checkbox" name="cambiar-en" value="chatgpt"><span>ChatGPT</span></label>
+      <label class="opcion"><input type="checkbox" name="cambiar-en" value="gemini"><span>Gemini</span></label>
+    </div>
+    <p class="aviso-falta" role="alert">Elige para seguir.</p>
+    <div class="botones"><button class="atras" type="button" data-ir="fin">Atrás</button><button class="siguiente" type="button">Siguiente</button></div>
+  </section>
 
-    <h3>Tu cartel</h3>
-    <ol class="acciones">
-      <li>Pulsa <b>Nueva conversación</b>.</li>
-      <li>Escribe <b>@</b> y elige tu habilidad en la lista.</li>
-      <li>Pulsa <b>+</b>, elige <b>Subir archivos</b> y adjunta tu logo. Si no tienes logo, sáltate esto.</li>
-      <li>Pega el encargo y envíalo.
-        <div class="copiar" data-texto="encargo" data-titulo="Tu encargo, tal como lo guardaste" data-si="lleno=encargo"></div>
-      </li>
-    </ol>
-
-    <p class="nota">La versión gratuita tiene un límite de imágenes al día, y Google no dice cuántas. No las gastes en pruebas.</p>
-  </div>
-
-  <div data-si="generador=chatgpt">
-    <h3>Tu proyecto</h3>
-    <ol class="acciones">
-      <li>En <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>, pon el ratón sobre <b>Proyectos</b>, en el menú de la izquierda, y pulsa el <b>+</b> que aparece a su derecha.</li>
-      <li>En <b>Nombre del proyecto</b>, escribe el nombre de tu negocio y pulsa <b>Crear proyecto</b>.</li>
-      <li>Dentro del proyecto, pulsa <b>•••</b>, arriba a la derecha, y entra en la configuración del proyecto. En <b>Instrucciones</b>, pega las instrucciones de tu habilidad, las que te dio Claude en el paso 2: desde «Eres director de arte y diseñador gráfico.» hasta la última regla. El nombre y la descripción no hacen falta. Guarda.
-        <div class="copiar" data-texto="habilidad" data-titulo="Tu habilidad, tal como la guardaste" data-si="lleno=habilidad"></div>
-      </li>
-      <li>Sube tu logo a los archivos del proyecto. Así lo tiene en todos tus carteles y no hace falta adjuntarlo cada vez. Si no tienes logo, sáltate esto.</li>
-    </ol>
-
-    <h3>Tu cartel</h3>
-    <ol class="acciones">
-      <li>En la página del proyecto, pega el encargo en el cuadro de texto y envíalo. Se abre un chat nuevo dentro del proyecto.
-        <div class="copiar" data-texto="encargo" data-titulo="Tu encargo, tal como lo guardaste" data-si="lleno=encargo"></div>
-      </li>
-    </ol>
-
-    <p class="nota">Las instrucciones del proyecto solo valen dentro de él: tus otros chats de ChatGPT siguen como siempre.</p>
-    <p class="nota">La versión gratuita tiene un límite de imágenes, y OpenAI no dice cuántas. No las gastes en pruebas.</p>
-  </div>
-</section>
-
-<!-- ============ PASO 6 ============ -->
-<section class="paso" id="paso-6" aria-labelledby="t-6" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Paso 6 de 6</p>
-    <h2 id="t-6" tabindex="-1">Revisar y mejorar</h2>
-    <span class="donde" data-si="generador=gemini">En Claude y en Gemini</span>
-    <span class="donde" data-si="generador=chatgpt">En Claude y en ChatGPT</span>
-  </div>
-  <p class="entradilla">La primera versión no es la definitiva. Dos preguntas: ¿me convence? y ¿está bien?</p>
-  <p>Descarga el cartel de <span data-generador>Gemini</span>. Las dos preguntas se le hacen a Claude <b>en el mismo chat del encargo</b>, adjuntando el cartel con el <b>+</b>.</p>
-
-  <h3>1. ¿Me convence?</h3>
-  <ol class="acciones">
-    <li>Primero, tú: ¿sobra texto? ¿Qué tienen que recordar si lo ven dos segundos? Lo demás puede ir en el mensaje con el que compartas el cartel.</li>
-    <li>Adjunta el cartel a Claude con este mensaje:
-      <div class="copiar" data-texto="c5-convence" data-titulo="Para Claude, con el cartel adjunto"></div>
-    </li>
-    <li data-si="generador=gemini">Claude te da tres cambios y un encargo nuevo. Pégalo en una <b>conversación nueva</b> de Gemini, con <b>@</b> tu habilidad y el logo. Borra la anterior, para que no arrastre el cartel viejo.</li>
-    <li data-si="generador=chatgpt">Claude te da tres cambios y un encargo nuevo. Pégalo en un <b>chat nuevo</b> del proyecto de ChatGPT. Borra el anterior, para que no arrastre el cartel viejo.</li>
-  </ol>
-
-  <h3>2. ¿Está bien?</h3>
-  <ol class="acciones">
-    <li>Lee tú los datos que no pueden fallar: fechas, precios, teléfono, correo y dirección. Claude también puede pasar algo por alto.</li>
-    <li>Adjunta el cartel a Claude con este mensaje:
-      <div class="copiar" data-texto="c5-esta-bien" data-titulo="Para Claude, con el cartel adjunto"></div>
-    </li>
-    <li data-si="generador=gemini">Si Claude reescribe el encargo, pégalo en una conversación nueva de Gemini. Si te da un mensaje para Gemini, pégalo en la <b>misma conversación</b> donde salió el cartel.</li>
-    <li data-si="generador=chatgpt">Si Claude reescribe el encargo, pégalo en un chat nuevo del proyecto. Si te da un mensaje para ChatGPT, pégalo en el <b>mismo chat</b> donde salió el cartel.</li>
-  </ol>
-  <p class="nota" data-si="generador=gemini">Primero lo que se ve y al final el texto. En una conversación nueva, Gemini rehace el cartel entero y puede meter faltas nuevas. En la misma, solo retoca el texto.</p>
-  <p class="nota" data-si="generador=chatgpt">Primero lo que se ve y al final el texto. En un chat nuevo, ChatGPT hace el cartel entero otra vez y puede meter faltas nuevas.</p>
-
-  <h3>Si sigue sin convencerte</h3>
-  <ul class="lista">
-    <li>Prueba otro de los tres estilos que te propuso Claude.</li>
-    <li>Enséñale un cartel que te guste como referencia: «que se parezca en el estilo, no que lo copie».</li>
-    <li>Pide un cambio cada vez. «Hazlo más bonito» no funciona.</li>
-  </ul>
-  <p class="nota">Cada vuelta gasta una imagen. Para cuando esté bien, aunque no sea perfecto.</p>
-</section>
-
-<!-- ============ AL ACABAR ============ -->
-<section class="paso" id="al-acabar" aria-labelledby="t-fin" hidden>
-  <div class="paso-cabecera">
-    <p class="contador">Para este cartel y los siguientes</p>
-    <h2 id="t-fin" tabindex="-1">Al acabar</h2>
-  </div>
-  <p class="entradilla">Lo que has montado se queda en tus cuentas: tu proyecto de Claude y <span data-si="generador=gemini">tu habilidad de Gemini</span><span data-si="generador=chatgpt">tu proyecto de ChatGPT</span>. Esta página también se queda.</p>
-
-  <ul class="lista">
-    <li><b>Descarga tu cartel.</b></li>
-    <li><b>Para el siguiente cartel</b> ya lo tienes todo montado. Pulsa este botón, rellena el paso 1 con el cartel nuevo y sigue en el paso 3.
-      <div class="fila-boton"><button type="button" class="boton-principal" id="otro-cartel">Empezar otro cartel</button><span class="ayuda">Se borran las respuestas del cartel. Tu negocio y tu habilidad se quedan.</span></div>
-    </li>
-    <li><b>Si quieres cambiar una regla de tu negocio</b>, pídeselo a Claude: te dará la lista completa. Cámbiala en el contexto del proyecto de Claude y en las instrucciones de tu habilidad de Gemini o de tu proyecto de ChatGPT.</li>
-    <li><b>Si quieres usar también <span data-si="generador=gemini">ChatGPT</span><span data-si="generador=chatgpt">Gemini</span></b>, vuelve al paso 5 y elígelo. Lo que ya has montado sigue ahí.</li>
-  </ul>
-
-  <div class="aviso-negro">
-    <p><b>Si usas un ordenador de la sala:</b> cierra sesión en Claude, en ChatGPT, en Gemini y en tu cuenta de Google, no guardes la contraseña y borra tus respuestas de esta página.</p>
-    <button type="button" class="boton-borde-claro" data-borrar>Borrar mis respuestas</button>
-  </div>
-</section>
+  <!-- Los pasos los pone app.js aquí (PASOS.cambiar). -->
+  <div data-pasos="cambiar"></div>
 
 </main>
 
-<div class="pie-pasos">
-  <button type="button" class="boton-secundario" id="anterior">Anterior</button>
-  <button type="button" class="boton-principal" id="siguiente">Siguiente</button>
-</div>
+<!-- La chuleta: solo se ve al imprimir. app.js la rellena al pulsar «Imprimir la chuleta». -->
+<div id="hoja-chuleta" aria-hidden="true"></div>
 
-<footer class="creditos"><p>Taller de IA · Punto Vuela Cúllar Vega · Diciembre de 2026</p></footer>
-
-</div>
 <script src="textos.js"></script>
 <script src="app.js"></script>
 </body>
